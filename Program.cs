@@ -7,7 +7,7 @@ b=a;
 Console.WriteLine("valor de a:"+a);
 Console.WriteLine("valor de b:"+b); */
 // Ejercicio 01
-Console.WriteLine("Ingrese un numero: ");
+/*Console.WriteLine("Ingrese un numero: ");
 int num;
 if(int.TryParse(Console.ReadLine(), out num))
 {
@@ -32,4 +32,58 @@ if(int.TryParse(Console.ReadLine(), out num))
 } else
 {
     Console.WriteLine("El numero no es valido");
-}
+}*/
+//Ejercicio 02
+int operacion;
+int bandera = 1;
+do
+{
+    do
+    {
+        Console.WriteLine("¿Que operacion desea realizar?\n1. Sumar\n2. Restar\n3. Multiplicar\n4. Dividir\nSeleccione el numero de la opcion: ");
+        if (!int.TryParse(Console.ReadLine(), out operacion)){
+            operacion = -1;
+            Console.WriteLine("Opcion no valida");
+        }
+    }while(operacion<0 || operacion>5);
+
+    int a, b;
+
+    do
+    {
+        Console.WriteLine("Ingrese el primer numero a operar: ");
+    }while(!int.TryParse(Console.ReadLine(), out a));
+
+    do
+    {
+        Console.WriteLine("Ingrese el segundo numero a operar: ");
+    }while(!int.TryParse(Console.ReadLine(), out b));
+
+    int resultado;
+
+    switch (operacion)
+    {
+        case 1:
+            resultado = a + b;
+            break;
+        case 2:
+            resultado = a - b;
+            break;
+        case 3:
+            resultado = a * b;
+            break;
+        case 4:
+            resultado = a / b;
+            break;
+        default:
+            resultado = -9999;
+            break;
+    }
+
+    Console.WriteLine($"El resultado de la operacion es: {resultado}");
+    Console.WriteLine("¿Desea realizar otra operacion? (0 = No, 1 = Si)");
+    if(!int.TryParse(Console.ReadLine(), out bandera))
+    {
+        bandera = 0;
+    }
+}while(bandera == 1);

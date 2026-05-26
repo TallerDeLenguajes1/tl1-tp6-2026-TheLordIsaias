@@ -33,8 +33,8 @@ if(int.TryParse(Console.ReadLine(), out num))
 {
     Console.WriteLine("El numero no es valido");
 }*/
-//Ejercicio 02
-int operacion;
+//Ejercicio 02 y 03
+/*int operacion;
 int bandera = 1;
 do
 {
@@ -105,4 +105,32 @@ do
     Console.WriteLine("Ingrese otro numero valido:");
 }while(!double.TryParse(Console.ReadLine(), out num2));
 
-Console.WriteLine($"El maximo entre los dos numeros: {Math.Max(num1, num2)}\nEl maximo entre los dos numeros: {Math.Min(num1, num2)}");
+Console.WriteLine($"El maximo entre los dos numeros: {Math.Max(num1, num2)}\nEl maximo entre los dos numeros: {Math.Min(num1, num2)}");*/
+//Ejercicio 04
+string cadena;
+do{
+    Console.WriteLine("Ingrese una cadena de texto: ");
+    cadena = Console.ReadLine();
+}while(cadena.Length > 0);
+
+int longitud = cadena.Length;
+Console.WriteLine($"La longitud de la cadena es: {longitud}");
+
+string cadena2;
+do{
+    Console.WriteLine("Ingrese otra cadena de texto: ");
+    cadena2 = Console.ReadLine();
+}while(cadena2.Length > 0);
+
+string cadena3 = cadena + cadena2;
+
+Console.WriteLine($"La cadena ingresada concatenada a la anterior es: {cadena3}");
+
+string subCadena = cadena2.Substring(cadena2.Length/2);
+
+Console.WriteLine($"Subcadena: {subCadena}");
+
+Console.WriteLine("Mostrando la primera cadena elemento por elemento");
+foreach (char c in cadena){
+    Console.WriteLine(c);
+}
